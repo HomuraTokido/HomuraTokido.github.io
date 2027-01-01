@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="white-default">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>控件库 · Homura Interface 2</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./hi2.css">
+  <link rel="stylesheet" href="./components.css">
+  <script src="./hi2.js" defer></script>
+  <script src="./components.js" defer></script>
+</head>
+<body class="hi2">
+  <a class="skip-link" href="#main">跳到控件内容</a>
+
+  <header class="catalog-header" data-hi2-ignore>
+    <div class="shell header-bar">
+      <a class="brand-back" href="/writing/hi2-friction/" aria-label="返回文章">
+        <img class="brand-mark" src="./mark.svg" alt="" width="24" height="24">
+        <span class="brand-name">Homura Interface 2</span>
+        <span class="brand-crumb" aria-hidden="true" data-pagefind-ignore>/</span>
+        <span class="brand-return" data-pagefind-ignore>返回文章</span>
+      </a>
+      <nav class="header-actions" aria-label="随文演示" data-pagefind-ignore>
+        <a class="header-link" href="./evolution.html">四种外观 ↗</a>
+      </nav>
+    </div>
+
+    <div class="shell masthead">
+      <div class="masthead-title">
+        <span class="crimson-rule" aria-hidden="true"></span>
+        <h1 data-pagefind-meta="title">控件库</h1>
+      </div>
+      <p class="masthead-lead">从 iOS 参照开始，逐项打开 HI2 的设计。输入、选择和缩放都会保留。</p>
+    </div>
+
+  </header>
+
+  <div class="comparison" id="layers" data-pagefind-ignore data-hi2-ignore data-hi2-keep-menu>
+    <div class="shell compare-bar" role="region" aria-label="原位外观对照">
+      <div class="compare-group">
+        <span class="compare-label">外观</span>
+        <div class="compare-choices" role="group" aria-label="外观预设">
+          <button type="button" class="compare-btn" id="preset-homura" aria-pressed="true">HI2</button>
+          <button type="button" class="compare-btn" id="preset-apple" aria-pressed="false">iOS 参照</button>
+        </div>
+        <span class="compare-sep" aria-hidden="true"></span>
+        <span class="compare-label">底色</span>
+        <div class="compare-choices" role="group" aria-label="明暗主题">
+          <button type="button" class="compare-btn" id="theme-light" aria-pressed="true">浅色</button>
+          <button type="button" class="compare-btn" id="theme-dark" aria-pressed="false">深色</button>
+        </div>
+      </div>
+
+      <div class="compare-group compare-right">
+        <span class="compare-status" id="appearance-status" aria-live="polite">HI2 · 14/14</span>
+        <button
+          type="button"
+          class="compare-toggle"
+          id="layers-toggle"
+          aria-expanded="false"
+          aria-controls="layers-panel"
+        >
+          <span>逐项开关</span>
+          <span class="chevron-mark" data-hi2-icon="chevron-down" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+    <section class="shell layers-panel" id="layers-panel" hidden aria-label="逐项外观原型开关">
+      <div class="layers-head">
+        <p class="layers-note">
+          全部关闭回到 iOS 的 Web 参照。输入底线仍在试用。
+        </p>
+        <div class="layers-quick">
+          <button type="button" class="compare-btn" id="layers-all">全部开启</button>
+          <button type="button" class="compare-btn" id="layers-none">全部关闭</button>
+        </div>
+      </div>
+
+      <div class="layers-grid" id="layers-grid">
+        <fieldset class="layer-group">
+          <legend>基础</legend>
+          <label><input type="checkbox" value="font" checked><span>字体</span><small>思源宋体</small></label>
+          <label><input type="checkbox" value="palette" checked><span>配色</span><small>绯红强调色</small></label>
+        </fieldset>
+
+        <fieldset class="layer-group">
+          <legend>键面与材质</legend>
+          <label><input type="checkbox" value="square" checked><span>直角</span><small>轮廓切换</small></label>
+          <label><input type="checkbox" value="seams" checked><span>接缝</span><small>相邻键细缝</small></label>
+          <label><input type="checkbox" value="dish" checked><span>浅凹</span><small>键面受光</small></label>
+          <label><input type="checkbox" value="depth" checked><span>厚度</span><small>右下侧壁</small></label>
+          <label><input type="checkbox" value="shadow" checked><span>投影</span><small>键帽投影</small></label>
+          <label><input type="checkbox" value="press" checked><span>按压</span><small>下沉与变色</small></label>
+          <label><input type="checkbox" value="grain" checked><span>细砂</span><small>工具栏与媒体</small></label>
+        </fieldset>
+
+        <fieldset class="layer-group">
+          <legend>拨头</legend>
+          <label><input type="checkbox" value="segment-lever" checked><span>分段拨头</span><small>选项吸附</small></label>
+          <label><input type="checkbox" value="brightness-lever" checked><span>滑块拨头</span><small>连续行程</small></label>
+          <label><input type="checkbox" value="switch-lever" checked><span>开关拨头</span><small>双位停靠</small></label>
+        </fieldset>
+
+        <fieldset class="layer-group">
+          <legend>输入与浮层</legend>
+          <label><input type="checkbox" value="underline" checked><span>输入底线</span><small>试作提案</small></label>
+          <label><input type="checkbox" value="panels" checked><span>浮层外观</span><small>菜单与对话框</small></label>
+        </fieldset>
+      </div>
+    </section>
+  </div>
+
+  <main class="shell catalog" id="main">
+    <!-- 01 按键与键组 -->
+    <section class="specimen" id="sec-buttons" aria-labelledby="heading-buttons">
+      <div class="specimen-aside">
+        <div class="specimen-index">01</div>
+        <h2 id="heading-buttons">按键与键组</h2>
+        <p class="specimen-desc">每颗键单独下沉，触底时变色。细缝标出了相邻按键的边界。</p>
+        <div class="code-controls" data-hi2-ignore data-pagefind-ignore>
+          <button type="button" class="code-action" data-copy-snippet="buttons">复制 HTML</button>
+          <button type="button" class="code-action quiet" data-toggle-code="buttons" aria-expanded="false" aria-controls="code-buttons">查看代码</button>
+          <span class="copy-feedback" data-feedback="buttons" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="specimen-stage" data-pagefind-ignore>
+        <div class="stage-row">
+          <span class="row-label">操作层级</span>
+          <div class="hi2-row">
+            <button type="button" class="hi2-button primary" data-hi2-icon="plus" id="btn-new">新建</button>
+            <button type="button" class="hi2-button" data-hi2-icon="star" data-hi2-toggle aria-pressed="false" id="btn-star">收藏</button>
+            <button type="button" class="hi2-button" id="btn-plain" data-hi2-toggle aria-pressed="false">稍后阅读</button>
+            <button type="button" class="hi2-button destructive" data-hi2-icon="trash-2" id="btn-danger">删除</button>
+            <button type="button" class="hi2-text" id="btn-text-action">编辑</button>
+            <button type="button" class="hi2-text quiet" id="btn-cancel">取消</button>
+            <button type="button" class="hi2-button" disabled>已停用</button>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">方键与连排键组</span>
+          <div class="hi2-row">
+            <button type="button" class="hi2-key" data-hi2-icon="heart" data-hi2-toggle aria-pressed="true" aria-label="喜欢" id="key-heart"></button>
+            <button type="button" class="hi2-key" data-hi2-icon="bookmark" data-hi2-toggle aria-pressed="false" aria-label="书签" id="key-bookmark"></button>
+            <div class="hi2-bank" role="group" aria-label="缩放比例">
+              <button type="button" class="hi2-key" data-hi2-icon="minus" aria-label="缩小" id="zoom-out"></button>
+              <button type="button" class="hi2-key readout" aria-label="还原为 100%" id="zoom-readout">100%</button>
+              <button type="button" class="hi2-key" data-hi2-icon="plus" aria-label="放大" id="zoom-in"></button>
+            </div>
+            <div class="hi2-bank" role="group" aria-label="光照预设">
+              <button type="button" class="hi2-key" data-hi2-icon="sun" aria-pressed="true" aria-label="明亮" id="tone-sun"></button>
+              <button type="button" class="hi2-key" data-hi2-icon="moon" aria-pressed="false" aria-label="暗调" id="tone-moon"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">工具栏与内容底面</span>
+          <div class="hi2-stack" style="--stack-gap: 18px">
+            <div class="hi2-toolbar" role="toolbar" aria-label="普通工具栏示例">
+              <button type="button" class="hi2-key" data-hi2-icon="rotate-ccw" aria-label="还原缩放" id="toolbar-reset"></button>
+              <button type="button" class="hi2-button" data-hi2-icon="bookmark" data-hi2-toggle aria-pressed="false" id="toolbar-mark">标记</button>
+              <button type="button" class="hi2-button primary" data-hi2-icon="check" id="toolbar-confirm">确认</button>
+            </div>
+
+            <div class="media-strip" id="media-strip" data-hi2-surface="media" data-hi2-ink="auto">
+              <img class="strip-art" id="strip-art" src="./veil.webp" data-hi2-background alt="绯绡" draggable="false">
+              <div class="media-controls hi2-row" data-hi2-controls role="group" aria-label="图片上的按键">
+                <div class="hi2-bank">
+                  <button type="button" class="hi2-key" data-hi2-icon="minus" aria-label="缩小图片" id="media-minus"></button>
+                  <button type="button" class="hi2-key" data-hi2-icon="plus" aria-label="放大图片" id="media-plus"></button>
+                </div>
+                <button type="button" class="hi2-button primary" data-hi2-icon="search" id="media-inspect">查看</button>
+              </div>
+              <a class="media-more" href="./evolution.html">对照四种外观 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <output id="buttons-status" aria-live="polite">点击任意按键体验行程与状态切换。</output>
+        </div>
+
+        <div class="code-drawer" id="code-buttons" hidden data-hi2-ignore>
+          <pre><code id="snippet-buttons"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 三种拨头 -->
+    <section class="specimen" id="sec-levers" aria-labelledby="heading-levers">
+      <div class="specimen-aside">
+        <div class="specimen-index">02</div>
+        <h2 id="heading-levers">分段、滑块与开关拨头</h2>
+        <p class="specimen-desc">分段、滑块和开关共用光面拨头。拖动它，感受连续移动与分段停靠的区别。</p>
+        <div class="code-controls" data-hi2-ignore data-pagefind-ignore>
+          <button type="button" class="code-action" data-copy-snippet="levers">复制 HTML</button>
+          <button type="button" class="code-action quiet" data-toggle-code="levers" aria-expanded="false" aria-controls="code-levers">查看代码</button>
+          <span class="copy-feedback" data-feedback="levers" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="specimen-stage" data-pagefind-ignore>
+        <div class="stage-row">
+          <span class="row-label">分段拨头</span>
+          <div class="hi2-segments" id="lever-density" role="radiogroup" aria-label="排版密度">
+            <button type="button" data-value="compact">紧凑</button>
+            <button type="button" data-value="normal" aria-checked="true">标准</button>
+            <button type="button" data-value="relaxed">宽松</button>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">连续滑块与开关拨头</span>
+          <div class="hi2-settings lever-settings">
+            <label class="hi2-setting">
+              <span>字号</span>
+              <input class="hi2-slider" id="lever-size" type="range" min="14" max="26" step="1" value="18">
+              <output class="hi2-output" for="lever-size" id="lever-size-out" data-unit=" px">18 px</output>
+            </label>
+            <label class="hi2-setting">
+              <span>行距</span>
+              <input class="hi2-slider" id="lever-leading" type="range" min="1.4" max="2.2" step="0.05" value="1.75">
+              <output class="hi2-output" for="lever-leading" id="lever-leading-out">1.75</output>
+            </label>
+            <label class="hi2-setting">
+              <span>自动保存阅读进度</span>
+              <input class="hi2-switch" id="lever-autosave" type="checkbox" role="switch" checked>
+            </label>
+            <label class="hi2-setting">
+              <span>突出显示引文</span>
+              <input class="hi2-switch" id="lever-quote" type="checkbox" role="switch">
+            </label>
+            <label class="hi2-setting">
+              <span>已停用开关</span>
+              <input class="hi2-switch" type="checkbox" role="switch" disabled>
+            </label>
+          </div>
+        </div>
+
+        <div class="reading-preview" id="reading-preview">
+          <p class="preview-sample" id="preview-sample">视觉上极度简洁，物理上高度可信。拖动上方拨头可即时观察排版密度、字号与行距变化。</p>
+        </div>
+
+        <div class="stage-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <output id="levers-status" aria-live="polite">标准 · 18 px · 行距 1.75 · 自动保存已开启</output>
+        </div>
+
+        <div class="code-drawer" id="code-levers" hidden data-hi2-ignore>
+          <pre><code id="snippet-levers"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 选择控件 -->
+    <section class="specimen" id="sec-selection" aria-labelledby="heading-selection">
+      <div class="specimen-aside">
+        <div class="specimen-index">03</div>
+        <h2 id="heading-selection">选择控件</h2>
+        <p class="specimen-desc">单选只保留一个选项，复选可以叠加。用方向键也能切换单选项。</p>
+        <div class="code-controls" data-hi2-ignore data-pagefind-ignore>
+          <button type="button" class="code-action" data-copy-snippet="selection">复制 HTML</button>
+          <button type="button" class="code-action quiet" data-toggle-code="selection" aria-expanded="false" aria-controls="code-selection">查看代码</button>
+          <span class="copy-feedback" data-feedback="selection" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="specimen-stage" data-pagefind-ignore>
+        <div class="stage-row">
+          <span class="row-label">多选与单选</span>
+          <div class="choice-columns">
+            <div class="hi2-row" role="group" aria-label="显示字段">
+              <label class="hi2-check"><input type="checkbox" name="meta-field" value="标题" checked>标题</label>
+              <label class="hi2-check"><input type="checkbox" name="meta-field" value="日期" checked>日期</label>
+              <label class="hi2-check"><input type="checkbox" name="meta-field" value="批注">批注</label>
+            </div>
+            <div class="hi2-row" role="radiogroup" aria-label="排列方式">
+              <label class="hi2-check"><input type="radio" name="sort-order" value="最近更新" checked>最近更新</label>
+              <label class="hi2-check"><input type="radio" name="sort-order" value="按名称">按名称</label>
+              <label class="hi2-check"><input type="radio" name="sort-order" value="按大小">按大小</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">下拉选择</span>
+          <div class="select-wrap">
+            <label class="hi2-field">
+              <span>导出格式</span>
+              <select class="hi2-input" id="select-format">
+                <option value="PNG" selected>PNG（无损）</option>
+                <option value="JPEG">JPEG（压缩）</option>
+                <option value="WebP">WebP（网页）</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">当前项指示</span>
+          <div class="hi2-stack" style="--stack-gap: 14px">
+            <div class="hi2-current" id="current-accent" role="group" aria-label="强调色当前项">
+              <button type="button" aria-current="true">全部</button>
+              <button type="button" aria-current="false">控件</button>
+              <button type="button" aria-current="false">排版</button>
+              <button type="button" aria-current="false">浮层</button>
+            </div>
+            <div class="hi2-current" id="current-fill" data-fill role="group" aria-label="无色填充当前项">
+              <button type="button" aria-current="true">全部</button>
+              <button type="button" aria-current="false">控件</button>
+              <button type="button" aria-current="false">排版</button>
+              <button type="button" aria-current="false">浮层</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <output id="selection-status" aria-live="polite">显示：标题、日期 · 排列：最近更新 · 格式：PNG · 分类：全部</output>
+        </div>
+
+        <div class="code-drawer" id="code-selection" hidden data-hi2-ignore>
+          <pre><code id="snippet-selection"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 文本操作与输入 -->
+    <section class="specimen" id="sec-inputs" aria-labelledby="heading-inputs">
+      <div class="specimen-aside">
+        <div class="specimen-index">04</div>
+        <h2 id="heading-inputs">文本操作与输入</h2>
+        <p class="specimen-desc">写下标题和备注，再切换外观。试着搜索控件的名称或类名。</p>
+        <div class="code-controls" data-hi2-ignore data-pagefind-ignore>
+          <button type="button" class="code-action" data-copy-snippet="inputs">复制 HTML</button>
+          <button type="button" class="code-action quiet" data-toggle-code="inputs" aria-expanded="false" aria-controls="code-inputs">查看代码</button>
+          <span class="copy-feedback" data-feedback="inputs" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="specimen-stage" data-pagefind-ignore>
+        <form class="input-form" id="demo-form" novalidate>
+          <label class="hi2-field inline">
+            <span>文稿名称</span>
+            <input class="hi2-input" id="field-title" type="text" value="晚间阅读笔记" maxlength="32" autocomplete="off" placeholder="输入 1 至 24 个字符">
+          </label>
+
+          <label class="hi2-field">
+            <span>摘要备注</span>
+            <textarea class="hi2-input" id="field-note" rows="2" placeholder="可选，记录本次修改要点">保留细缝与触底反馈，在浅底与深底间原位验证。</textarea>
+          </label>
+
+          <div class="hi2-row between form-bar">
+            <output class="hi2-meta" id="form-count" aria-live="polite">名称 6 / 24 字</output>
+            <div class="hi2-row">
+              <button type="button" class="hi2-text quiet" id="form-reset">还原</button>
+              <button type="submit" class="hi2-button primary" data-hi2-icon="check">保存</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="search-demo">
+          <label class="hi2-search" data-hi2-icon="search">
+            <input type="search" class="hi2-input" id="quick-search" placeholder="筛选控件类名或用途（如 bank、slider、dialog）" aria-label="筛选控件">
+          </label>
+          <ul class="search-results" id="search-results" aria-live="polite"></ul>
+        </div>
+
+        <div class="stage-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <output id="inputs-status" aria-live="polite">按 Esc 可撤销名称输入，切换外观时保留当前表单内容。</output>
+        </div>
+
+        <div class="code-drawer" id="code-inputs" hidden data-hi2-ignore>
+          <pre><code id="snippet-inputs"></code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 菜单与对话框 -->
+    <section class="specimen" id="sec-overlays" data-hi2-menu-follow aria-labelledby="heading-overlays">
+      <div class="specimen-aside">
+        <div class="specimen-index">05</div>
+        <h2 id="heading-overlays">菜单与对话框</h2>
+        <p class="specimen-desc">菜单中的图标与勾选标记占同一列。打开对话框后，按 Esc 可以退出。</p>
+        <div class="code-controls" data-hi2-ignore data-pagefind-ignore>
+          <button type="button" class="code-action" data-copy-snippet="overlays">复制 HTML</button>
+          <button type="button" class="code-action quiet" data-toggle-code="overlays" aria-expanded="false" aria-controls="code-overlays">查看代码</button>
+          <span class="copy-feedback" data-feedback="overlays" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="specimen-stage" data-pagefind-ignore>
+        <div class="stage-row">
+          <span class="row-label">弹出菜单</span>
+          <div class="hi2-row">
+            <button type="button" class="hi2-button" id="menu-sort-trigger" data-hi2-icon="chevron-down" aria-haspopup="menu" aria-expanded="false">排序方式</button>
+            <button type="button" class="hi2-key" id="menu-more-trigger" data-hi2-icon="ellipsis" aria-label="更多操作" aria-haspopup="menu" aria-expanded="false"></button>
+            <button type="button" class="hi2-text" id="menu-quick-trigger" data-hi2-menu="标准视图|双栏对照|仅看正文" aria-haspopup="menu" aria-expanded="false">快捷视图</button>
+            <output class="hi2-meta" id="menu-quick-out">标准视图</output>
+          </div>
+        </div>
+
+        <div class="stage-row">
+          <span class="row-label">对话框</span>
+          <div class="hi2-row">
+            <button type="button" class="hi2-button" id="open-rename-dialog">重命名样本</button>
+            <span class="hi2-meta">当前名称：<strong id="sample-doc-name">设计草稿 · 01</strong></span>
+          </div>
+        </div>
+
+        <div class="stage-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <output id="overlays-status" aria-live="polite">按编辑时间排列。菜单打开时可以在顶部切换外观。</output>
+        </div>
+
+        <div class="code-drawer" id="code-overlays" hidden data-hi2-ignore>
+          <pre><code id="snippet-overlays"></code></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="shell site-footer" data-hi2-ignore>
+    <a href="/writing/hi2-friction/">← 返回文章</a>
+    <span>许可　<a href="./licenses/OFL.txt">字体</a> · <a href="./licenses/Lucide.txt">图标</a> · <a href="./licenses/Shu-Ding.txt">玻璃代码</a></span>
+  </footer>
+
+  <dialog data-pagefind-ignore class="image-view" id="image-view" aria-label="查看绯绡">
+    <img alt="雪山之间的绯色薄纱">
+    <form method="dialog">
+      <button class="hi2-key" aria-label="关闭图片" data-hi2-icon="x"></button>
+    </form>
+  </dialog>
+
+  <!-- 重命名对话框 -->
+  <dialog data-pagefind-ignore class="hi2-dialog" id="rename-dialog" aria-labelledby="rename-dialog-title">
+    <form method="dialog" id="rename-form">
+      <div class="hi2-dialog-head">
+        <h3 class="hi2-heading" id="rename-dialog-title">重命名样本</h3>
+        <button type="button" class="hi2-key small" data-hi2-icon="x" aria-label="关闭对话框" id="rename-close"></button>
+      </div>
+      <div class="hi2-dialog-body">
+        <label class="hi2-field">
+          <span>新名称</span>
+          <input class="hi2-input" id="rename-input" type="text" maxlength="32" required autocomplete="off">
+        </label>
+        <label class="panel-preview" data-hi2-ignore>
+          <input type="checkbox" id="compare-panel" checked> 浮层外观
+        </label>
+      </div>
+      <div class="hi2-dialog-foot">
+        <button type="button" class="hi2-text quiet" id="rename-cancel">取消</button>
+        <button type="submit" class="hi2-button primary" data-hi2-icon="check">确定</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

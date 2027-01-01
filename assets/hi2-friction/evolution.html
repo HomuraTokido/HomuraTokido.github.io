@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="red-black" data-mode="apple">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>四种外观 · Homura Interface 2</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./hi2.css">
+  <link rel="stylesheet" href="./hi1.css">
+  <link rel="stylesheet" href="./ios.css">
+  <link rel="stylesheet" href="./evolution.css">
+  <script src="./hi2.js" defer></script>
+  <script src="./hi1.js" defer></script>
+  <script src="./ios.js" defer></script>
+  <script src="./evolution.js" defer></script>
+</head>
+<body class="hi2">
+  <main id="stage" class="stage" data-hi2-surface="media" data-specimen="ios">
+    <h1 class="comparison-title" data-pagefind-meta="title">四种外观 · Homura Interface 2</h1>
+    <img id="orbit-source" class="source-img" src="./orbit.webp" alt="" aria-hidden="true" draggable="false">
+    <canvas id="scene" class="scene" data-hi2-background aria-label="海湾画面，放大后可拖动，双击还原"></canvas>
+
+    <div class="switcher" id="switcher" role="radiogroup" aria-label="切换界面外观" data-hi2-ignore>
+      <button type="button" role="radio" data-mode-id="ios" aria-checked="true" tabindex="0">iOS 参照</button>
+      <button type="button" role="radio" data-mode-id="hi1" aria-checked="false" tabindex="-1">HI1</button>
+      <button type="button" role="radio" data-mode-id="monalisa" aria-checked="false" tabindex="-1">Mona Lisa</button>
+      <button type="button" role="radio" data-mode-id="hi2" aria-checked="false" tabindex="-1">HI2</button>
+    </div>
+
+    <div id="tray" data-pagefind-ignore class="photo-tools" data-hi2-controls role="group" aria-label="画面操作">
+      <span class="ios-lens" aria-hidden="true"></span>
+      <div class="hi1-surface hi-toolbar" id="hi1-surface" aria-hidden="true" data-hi-optics="off" hidden></div>
+      <div class="hi2-bank" role="group" aria-label="图像工具栏">
+        <button type="button" class="hi2-key" data-hi2-icon="grip-vertical" data-act="drag" aria-label="拖动工具栏，点按归位" title="拖动工具栏，点按归位"></button>
+        <button type="button" class="hi2-key" data-hi2-icon="minus" data-act="minus" aria-label="缩小画面" title="缩小"></button>
+        <button type="button" class="hi2-key readout" data-act="reset-view" aria-label="当前缩放 100%，点按还原画面" title="还原画面">100%</button>
+        <button type="button" class="hi2-key" data-hi2-icon="plus" data-act="plus" aria-label="放大画面" title="放大"></button>
+        <button type="button" class="hi2-key" data-hi2-icon="contrast" data-act="gray" aria-label="切换黑白" title="黑白" aria-pressed="false"></button>
+        <button type="button" class="hi2-key" data-hi2-icon="heart" data-act="love" aria-label="收藏" title="收藏" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <p class="note" id="mode-note" aria-live="polite" data-hi2-ignore>iOS 的 Web 参照。六个动作共用一片玻璃，图标随底图明暗切换。</p>
+    <nav class="article-links" aria-label="随文演示" data-pagefind-ignore>
+      <a href="/writing/hi2-friction/">← 返回文章</a>
+      <a href="./components.html#layers">逐项开关 ↗</a>
+    </nav>
+  </main>
+</body>
+</html>

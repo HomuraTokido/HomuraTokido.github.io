@@ -1,0 +1,48 @@
+/* Let the site's HI2 controls handle the stroke, light and focus. */
+.homura-signature {
+  display: flex;
+  justify-content: center;
+  margin: var(--spacing-2xl) auto;
+  user-select: none;
+}
+
+html[data-interface="hi2"] .homura-signature .hi-button {
+  --letter-size: clamp(var(--layout-touch-target), 12cqi, 4rem);
+  box-sizing: border-box;
+  flex: 0 0 var(--letter-size);
+  height: var(--letter-size);
+  padding: 0;
+  font-size: calc(var(--letter-size) * .45);
+  font-weight: 560;
+}
+
+.homura-signature .hi-button + .hi-button {
+  border-inline-start: var(--hi2-seam) solid var(--blog-nav-seam);
+}
+
+html[data-interface="hi2"] .homura-signature .hi-button[data-latched]:enabled {
+  color: var(--sw-down-ink);
+  background: var(--sw-down-bg);
+  box-shadow: var(--sw-down-rim), var(--blog-key-shadow-down);
+}
+
+.homura-signature .hi-button:focus-visible {
+  z-index: 1;
+}
+
+@media print {
+  .homura-signature .hi-button { color: currentColor; background: none; box-shadow: none }
+}
+
+/* Focus on the slider. The full original stays available through the figure link. */
+.longread__body [data-id="hi2-grip-lines"] img {
+  aspect-ratio: 727 / 135;
+  object-fit: cover;
+  object-position: center 64%;
+}
+.hi2-illusion svg {
+  display: block;
+  width: min(14rem, 54%);
+  margin: var(--spacing-xl) auto;
+  color: var(--color-primary);
+}

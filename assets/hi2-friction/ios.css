@@ -1,0 +1,75 @@
+/* Shared lens for the photo controls and the iOS material specimen.
+   Only the backdrop refracts. The symbols sit above both reflections. */
+.ios-lens {
+  display: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+[data-mode='apple'] .photo-tools .ios-lens,
+.unit.style-0 .ios-lens {
+  --film: calc(0.08 + 0.16 * var(--ios-detail, 0.5) + 0.67 * var(--ios-tint, 0.5));
+  --fog: calc(0.7px + 3px * var(--ios-detail, 0.5) + 8px * var(--ios-tint, 0.5));
+  /* On a flat backdrop the material needs a little contrast of its own.
+     Preserve the transmitted colors on detailed photos. */
+  --lens-detail: min(1, calc(2 * var(--ios-detail, 0.5)));
+  --neutral-tint: color-mix(in srgb, #f1f1f4, white calc(100% * var(--lens-detail)));
+  --edge-shade: rgb(20 20 24 / 0.072);
+  --glint: rgb(255 255 255 / 0.48);
+  --falloff: rgb(255 255 255 / 0.52);
+  --side-shadow: rgb(20 20 24 / 0.34);
+  display: block;
+  background:
+    linear-gradient(172deg, rgb(255 255 255 / calc(0.133 * var(--lens-detail))), transparent 36%,
+      rgb(255 255 255 / calc(0.067 * var(--lens-detail))) 96%),
+    color-mix(in srgb, var(--lens-tint, var(--neutral-tint)) calc(100% * var(--film)), transparent);
+  box-shadow: 0 2px 6px -3px #17101b0c;
+  backdrop-filter: blur(var(--fog)) saturate(1.48) var(--ios-bend, brightness(1));
+}
+[data-mode='apple'] .photo-tools[data-ios-dark='true'] .ios-lens,
+.unit.style-0 .dark .ios-lens {
+  --neutral-tint: color-mix(in srgb, #4a4a4d, #141418 calc(100% * var(--lens-detail)));
+  --edge-shade: transparent;
+  --glint: rgb(255 255 255 / 0.30);
+  --falloff: rgb(255 255 255 / 0.068);
+  --side-shadow: transparent;
+  box-shadow: 0 4px 14px -5px #0002;
+}
+.ios-lens::before,
+.ios-lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* The vertical component of a capsule's normal vanishes at the two ends.
+   Offset light from above and below, then fade it along each curved end. */
+.ios-lens::before {
+  mask-image: linear-gradient(#000, transparent 46%, transparent 54%, #000);
+  box-shadow:
+    inset 0 0.5px 0 var(--edge-shade),
+    inset 0 -0.5px 0 var(--edge-shade),
+    inset 0 0.74px 0.91px var(--glint),
+    inset 0 -0.74px 0.91px var(--glint),
+    inset 0 3px 5px -1px var(--falloff),
+    inset 0 -3px 5px -1px var(--falloff);
+}
+
+/* Light backgrounds reveal a little shading on the sides instead. */
+.ios-lens::after {
+  mask-image: linear-gradient(transparent, #000 50%, transparent);
+  box-shadow:
+    inset 0.6px 0 0.35px var(--side-shadow),
+    inset -0.6px 0 0.35px var(--side-shadow);
+}
+
+[data-hi2-glass='off'] .hi2-sample .photo-tools .ios-lens {
+  background: light-dark(#f4f4f6, #25252a);
+  backdrop-filter: none;
+}
+@media (prefers-reduced-transparency: reduce) {
+  .unit.style-0 .sample .ios-lens { backdrop-filter: none; --film: 1; }
+}
